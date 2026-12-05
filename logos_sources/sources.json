@@ -1,0 +1,170 @@
+﻿[
+  {
+    "name": "Национальный банк РБ",
+    "file": "01_NBRB",
+    "official": "https://www.nbrb.by/",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/3/38/Logo_nbrb.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_nbrb.svg",
+    "note": "Wikimedia Commons; условия лицензии и атрибуция на странице файла."
+  },
+  {
+    "name": "ЗАО «Альфа-Банк»",
+    "file": "02_Alfa_Bank",
+    "official": "https://www.alfabank.by/",
+    "direct": "",
+    "source": "https://brandfetch.com/alfabank.by",
+    "note": "Нужен белорусский вариант; источник для ручного выбора."
+  },
+  {
+    "name": "ОАО «Банк ВТБ»",
+    "file": "03_VTB",
+    "official": "https://www.vtb.by/",
+    "direct": "https://themoney.by/api/media/file/neo_vtb-bank.png",
+    "source": "https://themoney.by/en",
+    "note": "Изображение из каталога банков."
+  },
+  {
+    "name": "ОАО «Белинвестбанк»",
+    "file": "04_Belinvestbank",
+    "official": "https://www.belinvestbank.by/",
+    "direct": "https://lwo.by/app/uploads/2025/03/afd83fcffb722ae7ffe926140e9e0528-1.jpg",
+    "source": "https://lwo.by/products/proekt-dlya-belinvestbanka/",
+    "note": "Фирменный знак на зеленом фоне; не полный словесный логотип."
+  },
+  {
+    "name": "ОАО «МЗКТ»",
+    "file": "05_MZKT_Volat",
+    "official": "https://www.mzkt.by/",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Volat_logo.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Volat_logo.png",
+    "note": "Торговый знак VOLAT."
+  },
+  {
+    "name": "ОАО «ИНТЕГРАЛ»",
+    "file": "06_Integral",
+    "official": "https://www.integral.by/",
+    "direct": "https://war-sanctions.gur.gov.ua/uploads/company/249/221/114_logo_Zc2h7plj3VDURkaA686b5e7aaa848.png",
+    "source": "https://war-sanctions.gur.gov.ua/en/sanctions/companies/114",
+    "note": "Графический знак; сторонний источник."
+  },
+  {
+    "name": "ОАО «МПОВТ»",
+    "file": "07_MPOVT",
+    "official": "https://mpovt.by/",
+    "direct": "https://mpovt.by/imgs/logos/mpovt.png",
+    "source": "https://mpovt.by/",
+    "note": "Официальный файл; светлая надпись для темного фона."
+  },
+  {
+    "name": "ОАО «МПЗ»",
+    "file": "08_MPZ",
+    "official": "https://mpz.com.by/",
+    "direct": "https://maxbearing.ru/sites/default/files/styles/colorbox/public/catalog/16-mpz.jpg?itok=6Ob8awma",
+    "source": "https://maxbearing.ru/",
+    "note": "Минский подшипниковый завод; сторонний источник."
+  },
+  {
+    "name": "МЭТЗ им. В. И. Козлова",
+    "file": "09_METZ",
+    "official": "https://metz.by/",
+    "direct": "https://metz.by/wp-content/themes/metz/img/logo.png",
+    "source": "https://metz.by/",
+    "note": "Файл с официального сайта."
+  },
+  {
+    "name": "СЗАО «Фидмаш»",
+    "file": "10_Fidmash",
+    "official": "https://fidmash.by/",
+    "direct": "",
+    "source": "https://en.fidmash.by/",
+    "note": "Требуется выбор файла с сайта."
+  },
+  {
+    "name": "УП «Кока-Кола Бевриджиз Белоруссия»",
+    "file": "11_Coca_Cola_HBC",
+    "official": "https://by.coca-colahellenic.com/ru",
+    "direct": "https://hr.coca-colahellenic.com/content/dam/cch/us/images/page-thumbnails/generic-thumbnail.jpg",
+    "source": "https://hr.coca-colahellenic.com/en/",
+    "note": "Логотип группы Coca-Cola HBC, не отдельного белорусского юрлица."
+  },
+  {
+    "name": "ООО «Алютех Инкорпорейтед»",
+    "file": "12_Alutech",
+    "official": "https://alutech-group.com/",
+    "direct": "https://static.tildacdn.com/tild3132-3634-4965-a631-333830633436/___10.png",
+    "source": "https://a3.house/plydom",
+    "note": "Логотип группы; сторонний источник."
+  },
+  {
+    "name": "ОАО «Криница»",
+    "file": "13_Krinitsa",
+    "official": "https://krinitsa.by/",
+    "direct": "",
+    "source": "https://pivo.by/articles/reviews/krynica-rebranding",
+    "note": "Сведения о ребрендинге; нужен самостоятельный файл, не фото вывески."
+  },
+  {
+    "name": "ОАО «МИНСК КРИСТАЛЛ»",
+    "file": "14_Minsk_Kristall",
+    "official": "https://kristal.by/",
+    "direct": "https://kristal.by/local/templates/kristall/img/global/logo.svg",
+    "source": "https://kristal.by/",
+    "note": "Путь к SVG на официальном сайте; доступность при загрузке не проверена."
+  },
+  {
+    "name": "УП «МИНСКВОДОКАНАЛ»",
+    "file": "15_Minskvodokanal",
+    "official": "https://minskvodokanal.by/",
+    "direct": "",
+    "source": "https://minskvodokanal.by/",
+    "note": "Требуется выбор логотипа на сайте."
+  },
+  {
+    "name": "КУП «Минскхлебпром»",
+    "file": "16_Minskhlebprom",
+    "official": "https://www.minskhleb.by/",
+    "direct": "https://catw.inline-ltd.ru/data/img-companies/153003/minskhlebprom-kup-logotip_200%2C.webp",
+    "source": "https://milknet.biz/litecat/minskhleb",
+    "note": "Версия эмблемы из каталога; небольшое разрешение."
+  },
+  {
+    "name": "ЗАО «Август-Бел»",
+    "file": "17_Avgust_Bel",
+    "official": "https://avgust.com/science/avgust-bel/",
+    "direct": "https://cdn.brandfetch.io/domain/avgust.com/fallback/lettermark/theme/dark/h/400/w/400/icon?c=1bfwsmEH20zzEfSNTed",
+    "source": "https://brandfetch.com/avgust.com",
+    "note": "Вариант знака группы «Август»; проверить применимость для юрлица."
+  },
+  {
+    "name": "ООО «БелМаркетКомпани»",
+    "file": "18_Belmarket",
+    "official": "https://bel-market.by/",
+    "direct": "https://bel-market.by/bitrix/templates/info_light_blue/img/svg/logo.svg",
+    "source": "https://bel-market.by/",
+    "note": "Путь к SVG на официальном сайте; доступность при загрузке не проверена."
+  },
+  {
+    "name": "ООО «ГРИНрозница»",
+    "file": "19_GREEN",
+    "official": "https://www.green-market.by/",
+    "direct": "",
+    "source": "https://unglobalcompact.by/companies/greenroznitsa/",
+    "note": "Белорусская сеть GREEN; не российская сеть ГРИНН."
+  },
+  {
+    "name": "ООО «АМКОДОР-МАШ»",
+    "file": "20_Amkodor_Mash",
+    "official": "https://amkodor.by/",
+    "direct": "",
+    "source": "https://amkodor.by/about/firmennyj-stil/",
+    "note": "Фирменный стиль холдинга; архив: https://disk.yandex.by/d/hmiInTYnldIVDg ."
+  },
+  {
+    "name": "ГИППО",
+    "file": "21_GIPPO",
+    "official": "https://gippo.by/",
+    "direct": "https://gippo.by/upload/uf/6a5/b0gsb7jyp2df3ypwd2d03sves09w2h30/logo.png",
+    "source": "https://gippo.by/",
+    "note": "Логотип с официального сайта."
+  }
+]

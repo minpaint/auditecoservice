@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}Политика конфиденциальности | ООО «АудитЭкоСервис»{% endblock %}
+{% block meta_description %}Политика конфиденциальности и порядок обработки персональных данных пользователей сайта ООО «АудитЭкоСервис».{% endblock %}
+
+{% block content %}
+{% hero_image 'hero-privacy.webp' as hero_url %}
+<section class="page-hero page-hero--photo" style="--hero-image: url('{{ hero_url }}');">
+  <div class="container">
+    {% include 'partials/breadcrumbs.html' with current_label='Политика конфиденциальности' %}
+    <span class="eyebrow">{% block_icon 'privacy' 'block-icon block-icon--inline' %} Защита персональных данных</span>
+    <h1>Политика конфиденциальности</h1>
+    <p class="page-hero__lead">Порядок обработки и защиты персональных данных пользователей сайта {{ company.legal_name }}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="detail-block prose-article" style="max-inline-size: 56rem;">
+      <span class="testimonial-card__quote-icon" aria-hidden="true">{% block_icon 'privacy' %}</span>
+      {% if page_content and page_content.body_html %}
+        {{ page_content.body_html|safe }}
+      {% else %}
+        <h2 class="block-title">{% block_icon 'privacy' %}<span>1. Общие положения</span></h2>
+        <p>Настоящая политика регулирует порядок обработки контактных данных пользователей сайта {{ company.legal_name }}.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

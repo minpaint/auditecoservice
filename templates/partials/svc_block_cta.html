@@ -1,0 +1,12 @@
+{% load site_icons %}
+<div class="svc-block-cta">
+  <p class="svc-block-cta__text">
+    <span class="svc-block-cta__icon" aria-hidden="true">{% block_icon icon|default:'contact' 'block-icon' %}</span>
+    <span>{{ text }}</span>
+  </p>
+  {% if href %}
+  <a class="btn btn--{{ variant|default:'secondary' }} svc-block-cta__btn" href="{{ href }}">{{ label }}</a>
+  {% else %}
+  <button type="button" class="btn btn--{{ variant|default:'secondary' }} svc-block-cta__btn" command="show-modal" commandfor="lead-modal">{{ label }}</button>
+  {% endif %}
+</div>

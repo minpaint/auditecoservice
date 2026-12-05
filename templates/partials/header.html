@@ -1,0 +1,217 @@
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="{% url 'core:home' %}">
+      <span class="site-logo__text">
+        <span class="site-logo__brand">Аудит<span class="site-logo__accent">Эко</span>Сервис</span>
+        <span class="site-logo__sub">Экология и охрана труда</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav (Экспертно.by-style centered links + 2-pane mega-menu) -->
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <div class="mega-nav-item" id="mega-nav-item">
+        <button
+          type="button"
+          class="desktop-nav__link mega-trigger"
+          id="mega-trigger"
+          aria-expanded="false"
+          aria-controls="mega-menu"
+          {% if active_nav == 'services' %}aria-current="true"{% endif %}
+        >
+          <span class="ui-icon" aria-hidden="true">🧰</span>
+          <span>Услуги</span>
+          <svg class="mega-trigger__chevron" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+
+        <div id="mega-menu" class="mega-menu" hidden>
+          <div class="mega-menu__cats" role="tablist" aria-label="Направления услуг">
+            <span class="mega-menu__eyebrow"><span class="ui-icon" aria-hidden="true">🧭</span> Направления услуг:</span>
+            {% for cat in nav_services %}
+            <a
+              href="{{ cat.get_absolute_url }}"
+              class="mega-cat-btn {% if forloop.first %}is-active{% endif %}"
+              data-mega-cat="{{ cat.slug }}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              <span class="mega-cat-btn__icon" aria-hidden="true">{% include 'partials/service_icon.html' with name=cat.icon_name %}</span>
+              <span class="mega-cat-btn__label">{{ cat.display_title }}</span>
+            </a>
+            {% endfor %}
+          </div>
+
+          <div class="mega-menu__panels">
+            {% for cat in nav_services %}
+            <div
+              class="mega-panel {% if not forloop.first %}is-hidden{% endif %}"
+              data-mega-panel="{{ cat.slug }}"
+              {% if not forloop.first %}hidden{% endif %}
+            >
+              <a href="{{ cat.get_absolute_url }}" class="mega-panel__header">
+                <span>{{ cat.title }} ({% if cat.subservices.all %}{{ cat.subservices.all|length }}{% else %}{{ cat.scope_items|length }}{% endif %})</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <div class="mega-panel__list">
+                {% if cat.subservices.all %}
+                  {% for sub in cat.subservices.all %}
+                  <a href="{{ sub.get_absolute_url }}" class="mega-service-item">
+                    <span class="mega-service-item__icon" aria-hidden="true">{% include 'partials/service_icon.html' with name=sub.icon_name %}</span>
+                    <span class="mega-service-item__text">
+                      <span class="mega-service-item__title">{{ sub.display_title }}</span>
+                      <span class="mega-service-item__desc">{{ sub.summary }}</span>
+                    </span>
+                  </a>
+                  {% endfor %}
+                {% else %}
+                  {% for point in cat.scope_items %}
+                  <a href="{{ cat.get_absolute_url }}" class="mega-service-item">
+                    <span class="mega-service-item__icon" aria-hidden="true">{% include 'partials/service_icon.html' with name=cat.icon_name %}</span>
+                    <span class="mega-service-item__text">
+                      <span class="mega-service-item__title">{{ point }}</span>
+                      <span class="mega-service-item__desc">{{ cat.eyebrow|default:cat.display_title }}</span>
+                    </span>
+                  </a>
+                  {% endfor %}
+                {% endif %}
+              </div>
+
+              <div class="mega-menu__footer">
+                <a href="{% url 'core:services_list' %}" class="mega-menu__footer-link">
+                  <span class="ui-icon" aria-hidden="true">🗂️</span>
+                  <span>Весь каталог услуг</span>
+                </a>
+                <a href="{{ cat.get_absolute_url }}" class="mega-menu__footer-cta">
+                  <span>Все материалы раздела</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <a class="desktop-nav__link" href="{% url 'core:laboratory' %}" {% if active_nav == 'laboratory' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">🧪</span><span>Лаборатория</span></a>
+      <a class="desktop-nav__link" href="{% url 'core:about' %}" {% if active_nav == 'about' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">🏢</span><span>О нас</span></a>
+      <a class="desktop-nav__link" href="{% url 'core:reviews' %}" {% if active_nav == 'reviews' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">💬</span><span>Отзывы</span></a>
+      <a class="desktop-nav__link" href="{% url 'core:vacancies' %}" {% if active_nav == 'vacancies' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">👷</span><span>Вакансии</span></a>
+      <a class="desktop-nav__link" href="{% url 'core:contacts' %}" {% if active_nav == 'contacts' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">📍</span><span>Контакты</span></a>
+    </nav>
+
+    <!-- Desktop actions (Phone + Обратный звонок + shiny Отправить заявку) -->
+    <div class="header-actions-desktop">
+      <a class="header-phone" href="{{ company.primary_phone.href }}"><span class="ui-icon" aria-hidden="true">📞</span><span>{{ company.primary_phone.display }}</span></a>
+      <button
+        type="button"
+        class="btn-outline-callback"
+        command="show-modal"
+        commandfor="lead-modal"
+        title="Обратный звонок"
+      >
+        <span class="ui-icon" aria-hidden="true">☎️</span>
+        <span class="btn-outline-callback__text">Обратный звонок</span>
+      </button>
+      <a class="btn-cta-shine" href="{% url 'core:contacts' %}#contact-form">
+        <span class="ui-icon" aria-hidden="true">✉️</span>
+        <span>Отправить заявку</span>
+      </a>
+    </div>
+
+    <!-- Mobile quick call + menu toggle (Экспертно.by style) -->
+    <div class="header-actions-mobile">
+      <a class="mobile-icon-btn mobile-icon-btn--call" href="{{ company.primary_phone.href }}" aria-label="Позвонить {{ company.primary_phone.display }}">
+        <span class="ui-icon" aria-hidden="true">📞</span>
+      </a>
+      <button
+        type="button"
+        class="mobile-icon-btn mobile-icon-btn--menu"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Открыть меню"
+      >
+        <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile accordion drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <nav class="mobile-drawer__nav" aria-label="Мобильная навигация">
+      <div class="mobile-services-wrap">
+        <button
+          type="button"
+          class="mobile-services-btn"
+          id="mobile-services-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-services-list"
+        >
+          <span class="mobile-services-btn__title">
+            <span class="ui-icon" aria-hidden="true">🧰</span>
+            <span>Услуги</span>
+          </span>
+          <svg class="mega-trigger__chevron" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+
+        <div id="mobile-services-list" class="mobile-services-list" hidden>
+          {% for cat in nav_services %}
+          <div class="mobile-cat-group">
+            <button
+              type="button"
+              class="mobile-cat-trigger"
+              data-mobile-cat="{{ cat.slug }}"
+              aria-expanded="false"
+            >
+              <span><span class="ui-icon" aria-hidden="true">{% include 'partials/service_icon.html' with name=cat.icon_name %}</span> {{ cat.display_title }}</span>
+              <span class="mobile-cat-count">{% if cat.subservices.all %}{{ cat.subservices.all|length }}{% else %}{{ cat.scope_items|length }}{% endif %}</span>
+            </button>
+            <div class="mobile-cat-links" data-mobile-cat-panel="{{ cat.slug }}" hidden>
+              {% if cat.subservices.all %}
+                {% for sub in cat.subservices.all %}
+                <a href="{{ sub.get_absolute_url }}">{{ sub.display_title }}</a>
+                {% endfor %}
+              {% endif %}
+              <a class="mobile-cat-all" href="{{ cat.get_absolute_url }}">Все материалы раздела →</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <a class="mobile-drawer__link" href="{% url 'core:laboratory' %}" {% if active_nav == 'laboratory' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">🧪</span><span>Лаборатория</span></a>
+      <a class="mobile-drawer__link" href="{% url 'core:about' %}" {% if active_nav == 'about' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">🏢</span><span>О нас</span></a>
+      <a class="mobile-drawer__link" href="{% url 'core:reviews' %}" {% if active_nav == 'reviews' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">💬</span><span>Отзывы</span></a>
+      <a class="mobile-drawer__link" href="{% url 'core:vacancies' %}" {% if active_nav == 'vacancies' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">👷</span><span>Вакансии</span></a>
+      <a class="mobile-drawer__link" href="{% url 'core:contacts' %}" {% if active_nav == 'contacts' %}aria-current="page"{% endif %}><span class="ui-icon" aria-hidden="true">📍</span><span>Контакты</span></a>
+
+      <div class="mobile-drawer__contact">
+        <span class="mobile-drawer__contact-eyebrow">Консультация эксперта</span>
+        <a class="mobile-drawer__phone" href="{{ company.primary_phone.href }}"><span class="ui-icon" aria-hidden="true">📞</span> {{ company.primary_phone.display }}</a>
+        <button
+          type="button"
+          class="btn btn--primary"
+          style="inline-size: 100%; margin-block-start: var(--space-3);"
+          command="show-modal"
+          commandfor="lead-modal"
+        >
+          <span class="ui-icon" aria-hidden="true">☎️</span>
+          <span>Обратный звонок</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,126 @@
+<div class="form-row-2">
+  <div class="field">
+    <label for="{{ form.name.id_for_label }}">Ваше имя <span aria-hidden="true">*</span></label>
+    <input
+      type="text"
+      name="{{ form.name.html_name }}"
+      id="{{ form.name.id_for_label }}"
+      value="{{ form.name.value|default:'' }}"
+      autocomplete="name"
+      placeholder="Елена Иванова"
+      required
+      minlength="2"
+      maxlength="120"
+      data-error="{{ id_prefix }}-name-error"
+      {% if autofocus_name %}autofocus{% endif %}
+    >
+    <span id="{{ id_prefix }}-name-error" class="error-msg">Введите имя (минимум 2 символа).</span>
+    {% for err in form.name.errors %}
+    <span class="error-msg is-visible">{{ err }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="field">
+    <label for="{{ form.phone.id_for_label }}">Телефон <span aria-hidden="true">*</span></label>
+    <input
+      type="tel"
+      inputmode="tel"
+      name="{{ form.phone.html_name }}"
+      id="{{ form.phone.id_for_label }}"
+      value="{{ form.phone.value|default:'' }}"
+      autocomplete="tel"
+      placeholder="+375 (29) 123-45-67"
+      required
+      pattern="[\d\s\+\-\(\)]{7,25}"
+      data-error="{{ id_prefix }}-phone-error"
+    >
+    <span id="{{ id_prefix }}-phone-error" class="error-msg">Укажите корректный телефон (от 7 цифр).</span>
+    {% for err in form.phone.errors %}
+    <span class="error-msg is-visible">{{ err }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="form-row-2">
+  <div class="field">
+    <label for="{{ form.company.id_for_label }}">Организация</label>
+    <input
+      type="text"
+      name="{{ form.company.html_name }}"
+      id="{{ form.company.id_for_label }}"
+      value="{{ form.company.value|default:'' }}"
+      autocomplete="organization"
+      placeholder="ООО «Пример»"
+      maxlength="180"
+    >
+  </div>
+
+  <div class="field">
+    <label for="{{ form.email.id_for_label }}">Email</label>
+    <input
+      type="email"
+      name="{{ form.email.html_name }}"
+      id="{{ form.email.id_for_label }}"
+      value="{{ form.email.value|default:'' }}"
+      autocomplete="email"
+      autocorrect="off"
+      autocapitalize="none"
+      spellcheck="false"
+      placeholder="info@company.by"
+      data-error="{{ id_prefix }}-email-error"
+    >
+    <span id="{{ id_prefix }}-email-error" class="error-msg">Проверьте формат адреса электронной почты.</span>
+    {% for err in form.email.errors %}
+    <span class="error-msg is-visible">{{ err }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="form-row-2">
+  <div class="field">
+    <label for="{{ form.service.id_for_label }}">Направление услуги</label>
+    {{ form.service }}
+  </div>
+
+  <div class="field">
+    <label for="{{ form.workplaces_count.id_for_label }}">Кол-во рабочих мест / точек</label>
+    <input
+      type="number"
+      name="{{ form.workplaces_count.html_name }}"
+      id="{{ form.workplaces_count.id_for_label }}"
+      value="{{ form.workplaces_count.value|default:'' }}"
+      min="1"
+      max="50000"
+      inputmode="numeric"
+      placeholder="Например, 25"
+    >
+  </div>
+</div>
+
+<div class="field">
+  <label for="{{ form.message.id_for_label }}">Комментарий или задача</label>
+  <textarea
+    name="{{ form.message.html_name }}"
+    id="{{ form.message.id_for_label }}"
+    rows="3"
+    placeholder="Опишите объект, город или желаемые сроки…"
+  >{{ form.message.value|default:'' }}</textarea>
+</div>
+
+<div>
+  <label class="checkbox-field" for="{{ form.consent_given.id_for_label }}">
+    <input
+      type="checkbox"
+      name="{{ form.consent_given.html_name }}"
+      id="{{ form.consent_given.id_for_label }}"
+      {% if form.consent_given.value or form.consent_given.initial %}checked{% endif %}
+      required
+      data-error="{{ id_prefix }}-consent-error"
+    >
+    <span>Соглашаюсь с <a href="{% url 'core:privacy' %}" target="_blank">политикой конфиденциальности</a> и обработкой указанных контактных данных.</span>
+  </label>
+  <span id="{{ id_prefix }}-consent-error" class="error-msg">Необходимо согласие на обработку данных.</span>
+  {% for err in form.consent_given.errors %}
+  <span class="error-msg is-visible">{{ err }}</span>
+  {% endfor %}
+</div>

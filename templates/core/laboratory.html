@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}Аккредитованная испытательная лаборатория в Минске и Беларуси | ООО «АудитЭкоСервис»{% endblock %}
+{% block meta_description %}Собственная испытательная лаборатория, аккредитованная по ГОСТ ISO/IEC 17025: замеры микроклимата, освещённости, шума, вибрации, химических веществ, радона и ЭМП по всей Беларуси.{% endblock %}
+
+{% block content %}
+{% hero_image 'hero-laboratory.webp' as hero_url %}
+<section class="page-hero page-hero--photo lab-hero" style="--hero-image: url('{{ hero_url }}');">
+  <div class="container">
+    {% include 'partials/breadcrumbs.html' with current_label='Лаборатория' %}
+    <div class="lab-hero__grid">
+      <div>
+        <span class="eyebrow">{% block_icon 'attestation' 'block-icon block-icon--inline' %} Аккредитована БГЦА</span>
+        <h1>Испытательная лаборатория в Минске и Беларуси</h1>
+        <p class="page-hero__lead lab-hero__lead">
+          Собственная лаборатория без посредников: замеры факторов производственной среды,
+          выбросов и параметров при вводе объектов. Выезжаем по всей Беларуси.
+        </p>
+        <div class="svc-hero__actions">
+          <button type="button" class="btn btn--primary" command="show-modal" commandfor="lead-modal">Заказать выезд лаборатории</button>
+          <a class="btn btn--secondary" href="{% url 'core:service_detail' 'akkreditovannaya-ispytatelnaya-laboratoriya' %}">
+            Область аккредитации и периодичность <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost-light" href="{{ company.bsca_url }}" target="_blank" rel="noopener noreferrer">
+            Проверить в реестре БГЦА <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <dl class="svc-facts" aria-label="Данные аккредитации">
+      <div class="svc-facts__item">
+        <dt>{% block_icon 'attestation' 'block-icon block-icon--inline' %} Аттестат аккредитации</dt>
+        <dd>{{ company.accreditation_number }}</dd>
+      </div>
+      <div class="svc-facts__item">
+        <dt>{% block_icon 'regulatory' 'block-icon block-icon--inline' %} Стандарт</dt>
+        <dd>ГОСТ ISO/IEC 17025-2019</dd>
+      </div>
+      <div class="svc-facts__item">
+        <dt>{% block_icon 'calendar' 'block-icon block-icon--inline' %} Аттестат выдан</dt>
+        <dd>{{ company.accreditation_date }}</dd>
+      </div>
+      <div class="svc-facts__item">
+        <dt>{% block_icon 'compliance' 'block-icon block-icon--inline' %} Действует до</dt>
+        <dd>{{ company.accreditation_valid_until }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="lab-factors-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Что измеряем</span>
+        <h2 id="lab-factors-heading" class="block-title">{% block_icon 'factors' %}<span>Факторы и показатели</span></h2>
+      </div>
+      <p class="section-header__lead">По каждому замеру выдаём протокол аккредитованной лаборатории.</p>
+    </div>
+
+    <ul class="lab-factors">
+      <li class="lab-factor">
+        <span class="home-task__icon" aria-hidden="true">{% block_icon 'temperature' %}</span>
+        <h3 class="lab-factor__title">Микроклимат</h3>
+        <p>Температура, относительная влажность, скорость движения воздуха, инфракрасное излучение.</p>
+        <p class="lab-factor__note">Постановление Совмина № 66 — 2 раза в год</p>
+      </li>
+      <li class="lab-factor">
+        <span class="home-task__icon" aria-hidden="true">{% block_icon 'light' %}</span>
+        <h3 class="lab-factor__title">Световая среда</h3>
+        <p>Естественное, искусственное и аварийное освещение рабочих мест, помещений и наружных территорий.</p>
+      </li>
+      <li class="lab-factor">
+        <span class="home-task__icon" aria-hidden="true">{% block_icon 'noise' %}</span>
+        <h3 class="lab-factor__title">Шум и вибрация</h3>
+        <p>Производственный и коммунальный шум, инфразвук, ультразвук, общая и локальная вибрация.</p>
+      </li>
+      <li class="lab-factor">
+        <span class="home-task__icon" aria-hidden="true">{% block_icon 'air' %}</span>
+        <h3 class="lab-factor__title">Воздух рабочей зоны и выбросы</h3>
+        <p>Вредные химические вещества, аэрозоли и пыль, параметры газовоздушного потока на источниках и границе СЗЗ.</p>
+      </li>
+      <li class="lab-factor">
+        <span class="home-task__icon" aria-hidden="true">{% block_icon 'construction' %}</span>
+        <h3 class="lab-factor__title">Ввод объектов</h3>
+        <p>Гамма-излучение, ЭРОА радона, электромагнитные поля, в том числе от электрощитовых.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{% if certs %}
+<section class="section section--white" id="certificates" aria-labelledby="lab-certs-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Официальное подтверждение</span>
+        <h2 id="lab-certs-heading" class="block-title">{% block_icon 'attestation' %}<span>Аттестат аккредитации БГЦА и допуски</span></h2>
+      </div>
+      <a class="btn btn--secondary" href="{{ company.bsca_url }}" target="_blank" rel="noopener noreferrer">
+        Реестр БГЦА <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    {% include 'partials/certificates_block.html' with certs=certs group_name='lab-certs' %}
+    {% if bsca_banner %}
+    <div class="bsca-strip-box svc-gap-top">
+      <img
+        src="{% static bsca_banner.image %}"
+        alt="{{ bsca_banner.alt }}"
+        width="{{ bsca_banner.width }}"
+        height="{{ bsca_banner.height }}"
+        loading="lazy"
+      >
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if lab_services %}
+<section class="section" aria-labelledby="lab-services-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Услуги лаборатории</span>
+        <h2 id="lab-services-heading" class="block-title">{% block_icon 'laboratory' %}<span>Для каких задач нужны замеры</span></h2>
+      </div>
+    </div>
+
+    <div class="catalog-grid">
+      {% for service in lab_services %}
+      <article class="catalog-card">
+        <div class="catalog-card__main">
+          <div class="catalog-card__head">
+            <span class="catalog-card__icon" aria-hidden="true">{% service_block_icon service.icon_name %}</span>
+            <div>
+              {% if service.eyebrow %}<span class="catalog-card__eyebrow">{{ service.eyebrow }}</span>{% endif %}
+              <h3 class="catalog-card__title"><a href="{{ service.get_absolute_url }}">{{ service.display_title }}</a></h3>
+            </div>
+          </div>
+          <p class="catalog-card__summary">{{ service.summary }}</p>
+          <a class="link-arrow catalog-card__more" href="{{ service.get_absolute_url }}">Подробнее <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--navy catalog-cta">
+  <div class="container catalog-cta__inner">
+    <div>
+      <h2 class="block-title">{% block_icon 'protocols' %}<span>Нужны официальные протоколы?</span></h2>
+      <p class="catalog-cta__text">Бригада инженеров выезжает на собственном транспорте в любую область Беларуси.</p>
+    </div>
+    <div class="catalog-cta__actions">
+      <button type="button" class="btn btn--primary" command="show-modal" commandfor="lead-modal">Заказать выезд</button>
+      <a class="btn btn--ghost-light" href="{{ company.primary_phone.href }}">{{ company.primary_phone.display }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

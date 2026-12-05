@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+staticfiles/
+.venv/
+.env
+.DS_Store
+
+# дампы старой базы и рабочие файлы инструментов
+*.sql
+.codex-icon-review/

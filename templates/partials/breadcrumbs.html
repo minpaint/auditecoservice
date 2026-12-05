@@ -1,0 +1,11 @@
+<nav aria-label="Хлебные крошки">
+  <ol class="breadcrumbs">
+    <li><a href="{% url 'core:home' %}"><span class="ui-icon" aria-hidden="true">🏠</span> Главная</a></li>
+    {% if parent_label and parent_url %}
+    <li aria-hidden="true">/</li>
+    <li><a href="{{ parent_url }}">{{ parent_label }}</a></li>
+    {% endif %}
+    <li aria-hidden="true">/</li>
+    <li aria-current="page">{{ current_label }}</li>
+  </ol>
+</nav>

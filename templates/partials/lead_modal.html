@@ -1,0 +1,39 @@
+<dialog id="lead-modal" class="lead-dialog" closedby="any" aria-labelledby="lead-modal-title">
+  <div class="lead-dialog__inner">
+    <div class="lead-dialog__header">
+      <div>
+        <span class="eyebrow"><span class="ui-icon" aria-hidden="true">💬</span> Бесплатная консультация</span>
+        <h2 id="lead-modal-title" style="font-size: var(--text-2xl);"><span class="ui-icon" aria-hidden="true">📞</span> Заказать звонок или расчёт</h2>
+      </div>
+      <button
+        type="button"
+        class="lead-dialog__close"
+        command="close"
+        commandfor="lead-modal"
+        aria-label="Закрыть окно"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="modal-lead-status" class="alert" hidden role="status"></div>
+
+    <form id="modal-lead-form" class="form-stack" action="{% url 'core:submit_lead' %}" method="post">
+      {% csrf_token %}
+      {{ modal_lead_form.request_type }}
+      <div class="honeypot-field" aria-hidden="true">
+        <label for="{{ modal_lead_form.website.id_for_label }}">Сайт</label>
+        {{ modal_lead_form.website }}
+      </div>
+
+      {% include 'partials/lead_form_fields.html' with form=modal_lead_form id_prefix='modal' autofocus_name=True %}
+
+      <button type="submit" class="btn btn--primary" style="inline-size: 100%;">
+        <span class="ui-icon" aria-hidden="true">✉️</span>
+        <span>Отправить заявку</span>
+      </button>
+    </form>
+  </div>
+</dialog>

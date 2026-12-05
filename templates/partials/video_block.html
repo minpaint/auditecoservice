@@ -1,0 +1,36 @@
+{% load static %}
+<div class="video-card">
+  <div class="video-facade" data-video-id="{{ video.id }}" data-video-title="{{ video.title }}">
+    <img
+      src="{% static video.thumb %}"
+      alt="Превью видео: {{ video.title }}"
+      width="640"
+      height="480"
+      loading="lazy"
+    >
+    <button
+      type="button"
+      class="video-facade__play"
+      aria-label="Воспроизвести видео: {{ video.title }}"
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>
+      </svg>
+    </button>
+  </div>
+  <div class="video-card__meta">
+    <div>
+      {% if video.eyebrow %}<span class="video-card__eyebrow">{{ video.eyebrow }}</span>{% endif %}
+      <p class="video-card__title">{{ video.title }}</p>
+      {% if video.caption %}<p class="video-card__caption">{{ video.caption }}</p>{% endif %}
+    </div>
+    <a
+      class="link-arrow"
+      href="https://www.youtube.com/watch?v={{ video.id }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Смотреть на YouTube <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>

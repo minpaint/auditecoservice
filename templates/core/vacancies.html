@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}Вакансии | ООО «АудитЭкоСервис»{% endblock %}
+{% block meta_description %}Приглашаем на работу в дружную команду ООО «АудитЭкоСервис». Актуальные вакансии в Минске.{% endblock %}
+
+{% block content %}
+{% hero_image 'hero-vacancies.webp' as hero_url %}
+<section class="page-hero page-hero--photo" style="--hero-image: url('{{ hero_url }}');">
+  <div class="container">
+    {% include 'partials/breadcrumbs.html' with current_label='Вакансии' %}
+    <span class="eyebrow">{% block_icon 'career' 'block-icon block-icon--inline' %} Карьера в команде</span>
+    <h1>Вакансии ООО «АудитЭкоСервис»</h1>
+    <p class="page-hero__lead">
+      Ищем ответственных специалистов в области экологии, охраны труда и лабораторных испытаний.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="detail-layout">
+      <div>
+        {% for vacancy in vacancies %}
+        <article class="detail-block">
+          <span class="eyebrow">{% block_icon 'vacancy' 'block-icon block-icon--inline' %} Открытая позиция</span>
+          <h2 style="font-size: var(--text-2xl); margin-block-end: var(--space-3);">{{ vacancy.title }}</h2>
+          <p style="color: var(--text-secondary); margin-block-end: var(--space-4);">{{ vacancy.summary }}</p>
+
+          <div class="facts-grid">
+            <div class="fact-box">
+              <div class="fact-box__label">{% block_icon 'career' 'block-icon block-icon--inline' %} Опыт работы</div>
+              <div class="fact-box__value" style="font-size: var(--text-sm);">{{ vacancy.experience }}</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-box__label">{% block_icon 'calendar' 'block-icon block-icon--inline' %} График</div>
+              <div class="fact-box__value" style="font-size: var(--text-sm);">{{ vacancy.employment_type }}</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-box__label">{% block_icon 'regions' 'block-icon block-icon--inline' %} Локация</div>
+              <div class="fact-box__value" style="font-size: var(--text-sm);">{{ vacancy.location }}</div>
+            </div>
+          </div>
+
+          {% if vacancy.requirements %}
+          <h3 class="block-title" style="font-size: var(--text-base); margin-block: var(--space-4) var(--space-2);">{% block_icon 'requirements' %}<span>Требования</span></h3>
+          <ul class="check-list" style="margin-block-end: var(--space-4);">
+            {% for item in vacancy.requirements %}
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'compliance' %}</span>
+              <span>{{ item }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          {% if vacancy.responsibilities %}
+          <h3 class="block-title" style="font-size: var(--text-base); margin-block: var(--space-4) var(--space-2);">{% block_icon 'responsibilities' %}<span>Обязанности</span></h3>
+          <ul class="check-list" style="margin-block-end: var(--space-4);">
+            {% for item in vacancy.responsibilities %}
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'compliance' %}</span>
+              <span>{{ item }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          {% if vacancy.benefits %}
+          <h3 class="block-title" style="font-size: var(--text-base); margin-block: var(--space-4) var(--space-2);">{% block_icon 'benefits' %}<span>Мы предлагаем</span></h3>
+          <ul class="check-list">
+            {% for item in vacancy.benefits %}
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'compliance' %}</span>
+              <span>{{ item }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% empty %}
+        <div class="detail-block">
+          <h2 class="block-title">{% block_icon 'contact' %}<span>Актуальные вакансии уточняйте по телефону</span></h2>
+          <p style="color: var(--text-secondary);">
+            Присылайте резюме на <a href="mailto:{{ company.email }}">{{ company.email }}</a>.
+          </p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <aside id="vacancy-apply">
+        <div class="form-card">
+          <h2 class="form-card__title block-title" style="font-size: var(--text-xl);">{% block_icon 'form' %}<span>Откликнуться на вакансию</span></h2>
+          <p class="form-card__subtitle">
+            Оставьте контакты или отправьте резюме напрямую на <a href="mailto:{{ company.email }}">{{ company.email }}</a>.
+          </p>
+
+          {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert--{% if 'error' in message.tags %}error{% else %}success{% endif %}" role="status">
+              {{ message }}
+            </div>
+            {% endfor %}
+          {% endif %}
+
+          <form class="form-stack" action="{% url 'core:vacancies' %}#vacancy-apply" method="post">
+            {% csrf_token %}
+            {{ vacancy_form.request_type }}
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="{{ vacancy_form.website.id_for_label }}">Сайт</label>
+              {{ vacancy_form.website }}
+            </div>
+
+            {% include 'partials/lead_form_fields.html' with form=vacancy_form id_prefix='vac' %}
+
+            <button type="submit" class="btn btn--primary" style="inline-size: 100%;">
+              {% block_icon 'mail' 'block-icon block-icon--inline' %}
+              <span>Отправить отклик</span>
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

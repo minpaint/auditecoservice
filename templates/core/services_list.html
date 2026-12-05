@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}Услуги по охране труда, экологии и лабораторным замерам | ООО «АудитЭкоСервис»{% endblock %}
+{% block meta_description %}Аттестация рабочих мест, лабораторные замеры, экологическая документация, испытания вентиляции и аспирации в Минске и по всей Беларуси.{% endblock %}
+
+{% block content %}
+{% hero_image 'hero-services.webp' as hero_url %}
+<section class="page-hero page-hero--photo catalog-hero" style="--hero-image: url('{{ hero_url }}');">
+  <div class="container">
+    {% include 'partials/breadcrumbs.html' with current_label='Услуги' %}
+    <div class="catalog-hero__row">
+      <div class="catalog-hero__text">
+        <h1>Услуги</h1>
+        <p class="page-hero__lead">
+          {{ directions_count }} направлений и {{ pages_count }} услуг — от замеров аккредитованной
+          лаборатории до готовых документов. Работаем по всей Беларуси.
+        </p>
+      </div>
+      <div class="catalog-hero__help">
+        <p class="catalog-hero__help-title">Не знаете, что нужно предприятию?</p>
+        <p class="catalog-hero__help-text">Опишите задачу — подберём услуги и посчитаем стоимость.</p>
+        <button type="button" class="btn btn--primary" command="show-modal" commandfor="lead-modal">
+          Подобрать услуги
+        </button>
+      </div>
+    </div>
+
+    <nav class="catalog-jump" aria-label="Разделы каталога">
+      {% for group in groups %}
+      <a class="catalog-jump__link" href="#group-{{ group.key }}">
+        <span aria-hidden="true">{{ group.icon }}</span>
+        <span>{{ group.title }}</span>
+        <span class="catalog-jump__count">{{ group.count }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+
+{% for group in groups %}
+<section class="catalog-group{% cycle '' ' catalog-group--alt' %}" id="group-{{ group.key }}" aria-labelledby="group-{{ group.key }}-title">
+  <div class="container">
+    <header class="catalog-group__head">
+      <h2 id="group-{{ group.key }}-title" class="catalog-group__title">
+        <span class="catalog-group__icon" aria-hidden="true">{% block_icon group.key %}</span>
+        {{ group.title }}
+      </h2>
+      {% if group.lead %}<p class="catalog-group__lead">{{ group.lead }}</p>{% endif %}
+    </header>
+
+    <div class="catalog-grid">
+      {% for service in group.services %}
+      <article class="catalog-card{% if group.services|length == 1 %} catalog-card--wide{% endif %}">
+        <div class="catalog-card__main">
+          <div class="catalog-card__head">
+            <span class="catalog-card__icon" aria-hidden="true">{% service_block_icon service.icon_name %}</span>
+            <div>
+              {% if service.eyebrow %}<span class="catalog-card__eyebrow">{{ service.eyebrow }}</span>{% endif %}
+              <h3 class="catalog-card__title"><a href="{{ service.get_absolute_url }}">{{ service.display_title }}</a></h3>
+            </div>
+          </div>
+
+          <p class="catalog-card__summary">{{ service.summary }}</p>
+
+          {% if service.key_facts %}
+          <dl class="catalog-card__facts">
+            {% for fact in service.key_facts|slice:":2" %}
+            <div class="catalog-card__fact">
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+            {% endfor %}
+          </dl>
+          {% endif %}
+
+          <a class="link-arrow catalog-card__more" href="{{ service.get_absolute_url }}">
+            Подробнее об услуге <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        {% if service.catalog_subs or service.catalog_regions %}
+        <div class="catalog-card__aside">
+          {% if service.catalog_subs %}
+          <p class="catalog-card__label">Что входит · {{ service.catalog_subs|length }}</p>
+          <ul class="catalog-sublist">
+            {% for sub in service.catalog_subs %}
+            <li class="catalog-sublist__item">
+              <a href="{{ sub.get_absolute_url }}">{{ sub.display_title }}</a>
+              {% if sub.catalog_children %}
+              <ul class="catalog-sublist__nested">
+                {% for child in sub.catalog_children %}
+                <li><a href="{{ child.get_absolute_url }}">{{ child.display_title }}</a></li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          {% if service.catalog_regions %}
+          <p class="catalog-card__label">В областях</p>
+          <ul class="catalog-regions">
+            {% for region in service.catalog_regions %}
+            <li><a class="catalog-regions__chip" href="{{ region.get_absolute_url }}">📍 {{ region.region_label }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="section section--navy catalog-cta">
+  <div class="container catalog-cta__inner">
+    <div>
+      <h2 class="block-title">{% block_icon 'quote' %}<span>Нужно несколько услуг сразу?</span></h2>
+      <p class="catalog-cta__text">Замеры, протоколы и документы — одним договором и одним выездом лаборатории.</p>
+    </div>
+    <div class="catalog-cta__actions">
+      <button type="button" class="btn btn--primary" command="show-modal" commandfor="lead-modal">Рассчитать стоимость</button>
+      <a class="btn btn--ghost-light" href="{{ company.primary_phone.href }}">{{ company.primary_phone.display }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

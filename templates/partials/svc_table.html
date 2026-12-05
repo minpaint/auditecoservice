@@ -1,0 +1,15 @@
+<div class="svc-table">
+  {% if table.caption %}<p class="svc-table__caption">{{ table.caption }}</p>{% endif %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>{% for th in table.headers %}<th scope="col">{{ th }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in table.rows %}
+        <tr>{% for cell in row %}<td>{% if emphasize_last and forloop.last %}<strong>{{ cell }}</strong>{% else %}{{ cell }}{% endif %}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

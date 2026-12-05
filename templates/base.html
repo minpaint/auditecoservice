@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ООО «АудитЭкоСервис» — аттестация рабочих мест, экология и лаборатория в Беларуси{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Аттестация рабочих мест по условиям труда, услуги аккредитованной лаборатории (аттестат № BY/112 1.1735), испытания вентиляции и разработка экологической документации под ключ по всей Беларуси.{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}ООО «АудитЭкоСервис» — охрана труда, экология и испытательная лаборатория{% endblock %}">
+  <meta property="og:description" content="Более 10 лет опыта, собственная аккредитованная лаборатория (ГОСТ ISO/IEC 17025) и выезд по всей Республике Беларусь.">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261202-16">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261203-02">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261204d">
+  <style>
+    img.emoji {
+      display: inline-block;
+      inline-size: 1.05em;
+      block-size: 1.05em;
+      width: 1.05em;
+      height: 1.05em;
+      margin-inline: 0.04em 0.08em;
+      vertical-align: -0.15em;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    .ui-icon img.emoji {
+      margin-inline: 0;
+      vertical-align: 0;
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+
+  {% include 'partials/header.html' %}
+
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'partials/footer.html' %}
+  {% include 'partials/lead_modal.html' %}
+  {% include 'partials/lightbox_dialog.html' %}
+
+  <script src="{% static 'js/site.js' %}?v=20261204a" defer></script>
+  <!-- Twemoji: кроссбраузерные цветные SVG-иконки (как в проекте makby) -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    window.parseTwemoji = function (root) {
+      if (!window.twemoji) return;
+      window.twemoji.parse(root || document.body, {
+        folder: 'svg',
+        ext: '.svg',
+        base: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/'
+      });
+    };
+    window.parseTwemoji(document.body);
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% load site_icons %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="site-footer__heading"><span class="ui-icon" aria-hidden="true">🛡️</span> {{ company.legal_name }}</p>
+        <p style="font-size: var(--text-sm); margin-block-end: var(--space-3);">
+          Аттестация рабочих мест, охрана труда, испытания вентиляции, природоохранная документация и собственная аккредитованная лаборатория.
+        </p>
+        <p style="font-size: var(--text-xs); color: var(--slate-400);">
+          <span class="ui-icon" aria-hidden="true">🧾</span> УНП {{ company.unp }} · {{ company.registration_note }}<br>
+          <span class="ui-icon" aria-hidden="true">🏅</span> Аттестат аккредитации {{ company.accreditation_number }} ({{ company.accreditation_standard }})
+        </p>
+      </div>
+
+      <div>
+        <p class="site-footer__heading"><span class="ui-icon" aria-hidden="true">📚</span> Услуги</p>
+        <ul class="footer-links">
+          {% for svc in nav_services %}
+          <li>
+            <a href="{{ svc.get_absolute_url }}">
+              <span class="ui-icon" aria-hidden="true">{% include 'partials/service_icon.html' with name=svc.icon_name %}</span>
+              <span>{{ svc.display_title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__heading"><span class="ui-icon" aria-hidden="true">🏢</span> Компания</p>
+        <ul class="footer-links">
+          <li><a href="{% url 'core:laboratory' %}"><span class="ui-icon" aria-hidden="true">🔬</span> Аккредитованная лаборатория</a></li>
+          <li><a href="{% url 'core:about' %}"><span class="ui-icon" aria-hidden="true">🏛️</span> О компании</a></li>
+          <li><a href="{% url 'core:reviews' %}"><span class="ui-icon" aria-hidden="true">⭐</span> Отзывы и благодарности</a></li>
+          <li><a href="{% url 'core:vacancies' %}"><span class="ui-icon" aria-hidden="true">💼</span> Вакансии</a></li>
+          <li><a href="{% url 'core:contacts' %}"><span class="ui-icon" aria-hidden="true">📍</span> Контакты</a></li>
+          <li><a href="{% url 'core:privacy' %}"><span class="ui-icon" aria-hidden="true">🔒</span> Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__heading"><span class="ui-icon" aria-hidden="true">📞</span> Контакты</p>
+        <ul class="footer-links">
+          {% for p in company.phones %}
+          <li><a href="{{ p.href }}"><span class="ui-icon" aria-hidden="true">{{ p.label|phone_icon }}</span> {{ p.display }}</a> <span style="font-size: var(--text-xs); color: var(--slate-400);">— {{ p.label }}</span></li>
+          {% endfor %}
+          <li><a href="mailto:{{ company.email }}"><span class="ui-icon" aria-hidden="true">✉️</span> {{ company.email }}</a></li>
+          <li style="font-size: var(--text-xs); color: var(--slate-400); margin-block-start: var(--space-2);">
+            <span class="ui-icon" aria-hidden="true">📍</span> {{ company.address_full }}<br>
+            <span class="ui-icon" aria-hidden="true">🕒</span> {{ company.working_hours }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© ООО «АудитЭкоСервис», 2013–2026 · {{ company.address_short }}</span>
+      <span><span class="ui-icon" aria-hidden="true">🚐</span> Работаем по Минску и всей Республике Беларусь</span>
+    </div>
+  </div>
+</footer>

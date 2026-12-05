@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}Отзывы о работе ООО «АудитЭкоСервис» | Благодарственные письма{% endblock %}
+{% block meta_description %}Отзывы и благодарственные письма клиентов ООО «АудитЭкоСервис» об аттестации рабочих мест, разработке экологической документации, испытаниях вентиляции и аспирации.{% endblock %}
+
+{% block content %}
+{% hero_image 'hero-reviews.webp' as hero_url %}
+<section class="page-hero page-hero--photo" style="--hero-image: url('{{ hero_url }}');">
+  <div class="container">
+    {% include 'partials/breadcrumbs.html' with current_label='Отзывы' %}
+    <span class="eyebrow">{% block_icon 'reviews' 'block-icon block-icon--inline' %} Опыт сотрудничества</span>
+    <h1>Отзывы о работе ООО «АудитЭкоСервис»</h1>
+    <p class="page-hero__lead">
+      Нам доверяют промышленные заводы, банки, предприятия АПК, строительные и медицинские организации по всей Беларуси.
+    </p>
+  </div>
+</section>
+
+<div class="container reviews-layout" id="letters">
+  <aside class="reviews-aside" aria-label="Рубрикатор отзывов">
+    <div class="reviews-aside__sticky">
+      <nav class="reviews-rubricator" aria-label="Категории отзывов">
+        <p class="reviews-rubricator__title">Рубрикатор отзывов</p>
+        <ul class="reviews-rubricator__list">
+          <li>
+            <a class="reviews-rubricator__link" href="{% url 'core:reviews' %}#letters" {% if not selected_category %}aria-current="page"{% endif %}>
+              <span class="reviews-rubricator__name">
+                {% block_icon 'reviews' 'block-icon block-icon--inline' %}
+                <span>Все отзывы</span>
+              </span>
+              <span class="reviews-rubricator__count">{{ letters_total }}</span>
+            </a>
+          </li>
+          {% for grp in review_groups %}
+          <li>
+            <a
+              class="reviews-rubricator__link"
+              href="{% url 'core:reviews' %}?category={{ grp.key }}#letters"
+              {% if selected_category == grp.key %}aria-current="page"{% endif %}
+            >
+              <span class="reviews-rubricator__name">
+                {% review_block_icon grp.key 'block-icon block-icon--inline' %}
+                <span>{{ grp.label }}</span>
+              </span>
+              <span class="reviews-rubricator__count">{{ grp.count }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <div class="svc-aside__cta">
+        <p class="svc-aside__cta-title">Нужен расчёт или выезд?</p>
+        <p class="svc-aside__cta-text">Подготовим коммерческое предложение под ваш объект и перезвоним.</p>
+        <button type="button" class="btn btn--primary" command="show-modal" commandfor="lead-modal">Оставить заявку</button>
+        <a class="svc-aside__phone" href="{{ company.primary_phone.href }}">{{ company.primary_phone.display }}</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="reviews-main">
+    {% for group in visible_groups %}
+    <section class="reviews-group" id="cat-{{ group.key }}" aria-labelledby="heading-{{ group.key }}">
+      <div class="reviews-group__head">
+        <div>
+          <span class="eyebrow">{% review_block_icon group.key 'block-icon block-icon--inline' %} {{ group.label }} ({{ group.count }})</span>
+          <h2 id="heading-{{ group.key }}" class="block-title">{% review_block_icon group.key %}<span>{{ group.title }}</span></h2>
+        </div>
+        <p class="reviews-group__hint">Нажмите на скан письма для увеличения</p>
+      </div>
+
+      <div class="unified-reviews-grid">
+        {% for item in group.items %}
+          {% include 'partials/unified_review_card.html' with item=item lightbox_group='cat-'|add:group.key %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <section class="reviews-group">
+      <div class="detail-block">
+        <h2 class="block-title">{% block_icon 'clients' %}<span>Среди наших постоянных и крупных заказчиков</span></h2>
+        <div class="clients-pills" style="margin-block-start: var(--space-3);">
+          <span class="client-pill">Национальный Банк РБ</span>
+          <span class="client-pill">ЗАО «Альфа-Банк»</span>
+          <span class="client-pill">ОАО «Банк ВТБ»</span>
+          <span class="client-pill">ОАО «Белинвестбанк»</span>
+          <span class="client-pill">ОАО «МЗКТ»</span>
+          <span class="client-pill">ОАО «ИНТЕГРАЛ»</span>
+          <span class="client-pill">ОАО «МПОВТ»</span>
+          <span class="client-pill">ОАО «МПЗ»</span>
+          <span class="client-pill">МЭТЗ им. В.И. Козлова</span>
+          <span class="client-pill">СЗАО «Фидмаш»</span>
+          <span class="client-pill">УП «Кока-Кола Бевриджиз Белоруссия»</span>
+          <span class="client-pill">ООО «Алютех Инкорпорейтед»</span>
+          <span class="client-pill">ОАО «Криница»</span>
+          <span class="client-pill">ОАО «МИНСК КРИСТАЛЛ»</span>
+          <span class="client-pill">УП «МИНСКВОДОКАНАЛ»</span>
+          <span class="client-pill">КУП «Минскхлебпром»</span>
+          <span class="client-pill">ЗАО «Август-Бел»</span>
+          <span class="client-pill">ООО «БелМаркетКомпани»</span>
+          <span class="client-pill">ООО «ГРИНрозница»</span>
+          <span class="client-pill">ООО «АМКОДОР-МАШ»</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

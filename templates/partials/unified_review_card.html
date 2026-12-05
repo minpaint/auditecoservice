@@ -1,0 +1,33 @@
+{% load static site_icons %}
+<article class="unified-review-card">
+  <button
+    type="button"
+    class="unified-review-card__scan"
+    data-lightbox-src="{% static item.image %}"
+    data-lightbox-title="{{ item.client }}"
+    data-lightbox-caption="{{ item.category_label }} · {{ item.date }}"
+    data-lightbox-group="{{ lightbox_group }}"
+    aria-label="Увеличить благодарственное письмо: {{ item.client }}"
+  >
+    <img
+      src="{% static item.image %}"
+      alt="Благодарственное письмо — {{ item.client }}"
+      width="{{ item.width }}"
+      height="{{ item.height }}"
+      loading="lazy"
+    >
+    <span class="doc-scan-card__zoom">Открыть скан</span>
+  </button>
+
+  <div class="unified-review-card__body">
+    <div class="unified-review-card__top">
+      <span class="service-card__eyebrow">{% review_block_icon item.category 'block-icon block-icon--inline' %} {{ item.category_label }}</span>
+      <span class="unified-review-card__date">{{ item.date }}</span>
+    </div>
+    <blockquote class="unified-review-card__quote">«{{ item.quote }}»</blockquote>
+    <footer class="unified-review-card__footer">
+      <strong class="testimonial-card__client">{% block_icon 'company' 'block-icon block-icon--inline' %} {{ item.client }}</strong>
+      {% if item.industry %}<span class="testimonial-card__sub">{{ item.industry }}</span>{% endif %}
+    </footer>
+  </div>
+</article>

@@ -1,0 +1,72 @@
+{% load static %}
+<div
+  class="trends-carousel"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Участие в республиканских конференциях по условиям труда"
+  data-carousel
+>
+  <div class="trends-carousel__stage">
+    <div class="trends-carousel__controls">
+      <button
+        type="button"
+        class="trends-carousel__btn trends-carousel__btn--prev"
+        data-direction="previous"
+        aria-label="Предыдущий документ"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        type="button"
+        class="trends-carousel__btn trends-carousel__btn--next"
+        data-direction="next"
+        aria-label="Следующий документ"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div
+      class="trends-carousel__track"
+      tabindex="0"
+      role="group"
+      aria-label="Слайды"
+      data-carousel-track
+    >
+      {% for item in trends %}
+      <figure
+        class="doc-scan-card trends-carousel__slide"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="{{ forloop.counter }} из {{ trends|length }}"
+        data-marker-name="Документ {{ forloop.counter }} из {{ trends|length }}: {{ item.title }}"
+      >
+        <button
+          type="button"
+          class="doc-scan-card__trigger doc-scan-card__trigger--landscape"
+          data-lightbox-src="{% static item.image %}"
+          data-lightbox-title="{{ item.title }}"
+          data-lightbox-caption="{{ item.subtitle }}"
+          data-lightbox-group="{{ group_name|default:'trends' }}"
+          aria-label="Увеличить документ: {{ item.title }}"
+        >
+          <img
+            src="{% static item.image %}"
+            alt="{{ item.title }}"
+            width="{{ item.width }}"
+            height="{{ item.height }}"
+          >
+          <span class="doc-scan-card__zoom">Увеличить скан</span>
+        </button>
+        <figcaption class="doc-scan-card__cap">
+          <strong>{{ item.title }}</strong>
+          <span>{{ item.subtitle }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+
+  <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
+  <nav class="trends-carousel__markers" aria-label="Выбор документа" data-carousel-markers></nav>
+</div>

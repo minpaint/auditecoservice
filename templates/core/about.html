@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}О компании ООО «АудитЭкоСервис» — охрана труда, экология и лаборатория в Минске и Беларуси{% endblock %}
+{% block meta_description %}ООО «АудитЭкоСервис» с 2013 года оказывает услуги по аттестации рабочих мест, охране труда, экологии и лабораторным замерам в Минске и по всей Беларуси. Аттестат БГЦА № BY/112 1.1735.{% endblock %}
+
+{% block content %}
+{% hero_image 'hero-team.webp' as hero_url %}
+<section class="page-hero page-hero--photo about-hero" style="--hero-image: url('{{ hero_url }}');">
+  <div class="container">
+    {% include 'partials/breadcrumbs.html' with current_label='О нас' %}
+    <span class="eyebrow">{% block_icon 'calendar' 'block-icon block-icon--inline' %} С 2013 года в Беларуси</span>
+    <h1>О компании ООО «АудитЭкоСервис»</h1>
+    <p class="page-hero__lead">
+      Сильная команда профильных специалистов и собственная аккредитованная испытательная лаборатория:
+      охрана труда, аттестация рабочих мест и экологическое сопровождение.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="facts-grid">
+      <div class="fact-box">
+        <div class="fact-box__label">{% block_icon 'company' 'block-icon block-icon--inline' %} Юридическое лицо</div>
+        <div class="fact-box__value">{{ company.legal_name }}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-box__label">{% block_icon 'description' 'block-icon block-icon--inline' %} УНП</div>
+        <div class="fact-box__value">{{ company.unp }}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-box__label">{% block_icon 'calendar' 'block-icon block-icon--inline' %} Дата регистрации</div>
+        <div class="fact-box__value">19.03.2013 (Мингорисполком)</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-box__label">{% block_icon 'attestation' 'block-icon block-icon--inline' %} Аттестат БГЦА</div>
+        <div class="fact-box__value">{{ company.accreditation_number }} (до {{ company.accreditation_valid_until }})</div>
+      </div>
+    </div>
+
+    <div class="split-panel">
+      <div>
+        {% if page_content and page_content.body_html %}
+        <div class="detail-block prose-article">
+          {{ page_content.body_html|safe }}
+        </div>
+        {% endif %}
+
+        <div class="detail-block">
+          <h2 class="block-title">{% block_icon 'compliance' %}<span>Ключевые подтверждения и допуски</span></h2>
+          <ul class="check-list">
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'compliance' %}</span>
+              <span>Собственная испытательная лаборатория в реестре БГЦА (<a href="{{ company.bsca_url }}" target="_blank" rel="noopener noreferrer">карточка аккредитации ↗</a>)</span>
+            </li>
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'compliance' %}</span>
+              <span>Специальное разрешение на проведение наладки и испытаний аспирации на объектах АПК и зернопереработки</span>
+            </li>
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'compliance' %}</span>
+              <span>Полная распечатка, переплёт и бесплатная доставка готового пакета документов в офис заказчика</span>
+            </li>
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'compliance' %}</span>
+              <span>Прозрачный расчёт стоимости по штатному расписанию и скидки постоянным заказчикам</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        {% if about_video %}
+        <div style="margin-block-end: var(--space-6);">
+          {% include 'partials/video_block.html' with video=about_video %}
+        </div>
+        {% endif %}
+        <div class="detail-block">
+          <h2 class="block-title">{% block_icon 'contact' %}<span>Реквизиты и связь</span></h2>
+          <p style="color: var(--text-secondary); margin-block-end: var(--space-4);">
+            {% block_icon 'regions' 'block-icon block-icon--inline' %} <strong>Адрес:</strong> {{ company.address_full }}<br>
+            {% block_icon 'calendar' 'block-icon block-icon--inline' %} <strong>График:</strong> {{ company.working_hours }}<br>
+            {% block_icon 'mail' 'block-icon block-icon--inline' %} <strong>Email:</strong> <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+          </p>
+          <button type="button" class="btn btn--primary" command="show-modal" commandfor="lead-modal">
+            {% block_icon 'contact' 'block-icon block-icon--inline' %}
+            <span>Связаться со специалистом</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if certs %}
+<section class="section section--white" id="certificates" aria-labelledby="about-certs-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Официальные документы</span>
+        <h2 id="about-certs-heading" class="block-title">{% block_icon 'attestation' %}<span>Аттестат аккредитации БГЦА и свидетельства</span></h2>
+      </div>
+      <a class="btn btn--secondary" href="{{ company.bsca_url }}" target="_blank" rel="noopener noreferrer">
+        Проверить в реестре БГЦА <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    {% include 'partials/certificates_block.html' with certs=certs group_name='about-certs' %}
+    {% if bsca_banner %}
+    <div class="bsca-strip-box svc-gap-top">
+      <img
+        src="{% static bsca_banner.image %}"
+        alt="{{ bsca_banner.alt }}"
+        width="{{ bsca_banner.width }}"
+        height="{{ bsca_banner.height }}"
+        loading="lazy"
+      >
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if trends %}
+<section class="section" id="trends" aria-labelledby="about-trends-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Повышение квалификации</span>
+        <h2 id="about-trends-heading" class="block-title">{% block_icon 'shield' %}<span>Мы постоянно следим за трендами</span></h2>
+      </div>
+      <p class="section-header__lead">Ежегодное участие в республиканских конференциях Министерства труда и социальной защиты Республики Беларусь по экспертизе условий труда.</p>
+    </div>
+    {% include 'partials/trends_block.html' with trends=trends group_name='about-trends' %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

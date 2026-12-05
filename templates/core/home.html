@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}ООО «АудитЭкоСервис»: аттестация рабочих мест, охрана труда, экология в Минске и Беларуси{% endblock %}
+
+{% block content %}
+{% hero_image 'hero-home.webp' as hero_url %}
+<section class="hero hero--photo" style="--hero-image: url('{{ hero_url }}');">
+  <div class="container">
+    <div class="hero__grid">
+      <div>
+        <p class="hero__badge">Аккредитованная лаборатория · аттестат БГЦА {{ company.accreditation_number }}</p>
+
+        <h1>Аттестация рабочих мест, охрана труда, экология и испытания в Минске и Беларуси</h1>
+
+        <p class="hero__lead">
+          Собственная испытательная лаборатория и штатные инженеры.
+        </p>
+        <p class="hero__lead">
+          Работаем в Минске и по всей Беларуси с 2013 года — от замеров до готовых документов с доставкой.
+        </p>
+
+        <div class="hero__actions">
+          <button type="button" class="btn btn--primary" command="show-modal" commandfor="lead-modal">
+            Рассчитать стоимость
+          </button>
+          <a class="btn btn--secondary" href="{% url 'core:services_list' %}">Все услуги</a>
+        </div>
+      </div>
+
+    </div>
+
+    <dl class="home-stats" aria-label="Ключевые показатели компании">
+      <div class="home-stats__item">
+        {% block_icon 'calendar' %}
+        <dt>На рынке Беларуси</dt>
+        <dd>с 2013 года</dd>
+      </div>
+      <div class="home-stats__item">
+        {% block_icon 'career' %}
+        <dt>Без подрядчиков</dt>
+        <dd>свои инженеры</dd>
+      </div>
+      <div class="home-stats__item">
+        {% block_icon 'regions' %}
+        <dt>Выезд лаборатории</dt>
+        <dd>по всей РБ</dd>
+      </div>
+      <div class="home-stats__item">
+        {% block_icon 'results' %}
+        <dt>Доставка документов</dt>
+        <dd>бесплатно</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="home-services-heading">
+  <div class="container">
+    <div class="landing-box landing-box--slate">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Услуги</span>
+          <h2 id="home-services-heading" class="block-title">{% block_icon 'services' %}<span>Какую задачу нужно решить?</span></h2>
+        </div>
+        <p class="section-header__lead">
+          {{ pages_count }} услуг в {{ service_groups|length }} направлениях — выберите своё или
+          <a href="{% url 'core:services_list' %}">откройте весь каталог</a>.
+        </p>
+      </div>
+
+      <div class="home-tasks">
+        {% for group in service_groups %}
+        <article class="home-task">
+          <div class="home-task__head">
+            <span class="home-task__icon" aria-hidden="true">{% block_icon group.key %}</span>
+            <h3 class="home-task__title">
+              <a href="{% url 'core:services_list' %}#group-{{ group.key }}">{{ group.title }}</a>
+            </h3>
+          </div>
+          {% if group.lead %}<p class="home-task__lead">{{ group.lead }}</p>{% endif %}
+
+          <ul class="home-task__list">
+            {% if group.services|length == 1 %}
+              {% with only=group.services.0 %}
+              {% for sub in only.catalog_subs|slice:":5" %}
+              <li><a href="{{ sub.get_absolute_url }}">{{ sub.display_title }}</a></li>
+              {% endfor %}
+              {% endwith %}
+            {% else %}
+              {% for service in group.services %}
+              <li><a href="{{ service.get_absolute_url }}">{{ service.display_title }}</a></li>
+              {% endfor %}
+            {% endif %}
+          </ul>
+
+          {% if group.services|length == 1 %}
+          <a class="link-arrow home-task__more" href="{{ group.services.0.get_absolute_url }}">
+            Все услуги направления · {{ group.count }} <span aria-hidden="true">→</span>
+          </a>
+          {% else %}
+          <a class="link-arrow home-task__more" href="{% url 'core:services_list' %}#group-{{ group.key }}">
+            Подробнее в каталоге <span aria-hidden="true">→</span>
+          </a>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="landing-box landing-box--teal">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Как мы работаем</span>
+          <h2 id="process-heading" class="block-title">{% block_icon 'process' %}<span>От заявки до готовых документов</span></h2>
+        </div>
+        <p class="section-header__lead">Собственный автопарк и приборная база — поэтому сроки не зависят от подрядчиков.</p>
+      </div>
+
+      <ol class="home-steps home-steps--cards">
+        <li class="home-step">
+          <span class="home-step__num">1</span>
+          <h3 class="home-step__title">Заявка</h3>
+          <p>Звонок, письмо или форма на сайте. Можно сразу прислать штатное расписание.</p>
+        </li>
+        <li class="home-step">
+          <span class="home-step__num">2</span>
+          <h3 class="home-step__title">Расчёт стоимости</h3>
+          <p>Считаем по штатному расписанию и перечню факторов, без скрытых доплат. Скидки за объём.</p>
+        </li>
+        <li class="home-step">
+          <span class="home-step__num">3</span>
+          <h3 class="home-step__title">Выезд и замеры</h3>
+          <p>Аккредитованная лаборатория выезжает на объект в любую область Беларуси.</p>
+        </li>
+        <li class="home-step">
+          <span class="home-step__num">4</span>
+          <h3 class="home-step__title">Документы под ключ</h3>
+          <p>Протоколы и отчёты, сопровождение до госэкспертизы и бесплатная доставка.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="home-about-media-heading">
+  <div class="container">
+    <div class="landing-box landing-box--slate">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">О компании и аккредитации</span>
+          <h2 id="home-about-media-heading" class="block-title">{% block_icon 'attestation' %}<span>Коротко о нас и аттестат БГЦА</span></h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+          <a class="btn btn--secondary" href="{% url 'core:laboratory' %}">Лаборатория и область аккредитации</a>
+          <a class="btn btn--secondary" href="{% url 'core:about' %}">О компании</a>
+        </div>
+      </div>
+
+      <div class="media-showcase-grid">
+        {% include 'partials/video_block.html' with video=home_video %}
+        <div class="cert-showcase-box">
+          {% include 'partials/certificates_block.html' with certs=home_certs group_name='home-certs' %}
+          {% if bsca_banner %}
+          <div class="bsca-strip-box">
+            <img
+              src="{% static bsca_banner.image %}"
+              alt="{{ bsca_banner.alt }}"
+              width="{{ bsca_banner.width }}"
+              height="{{ bsca_banner.height }}"
+              loading="lazy"
+            >
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="reviews-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Отзывы</span>
+        <h2 id="reviews-heading" class="block-title">{% block_icon 'reviews' %}<span>Нам доверяют предприятия Беларуси</span></h2>
+      </div>
+      <a class="btn btn--secondary" href="{% url 'core:reviews' %}">Все {{ letters_total }} отзывов и писем</a>
+    </div>
+
+    <div class="unified-reviews-grid">
+      {% for item in featured_reviews %}
+        {% include 'partials/unified_review_card.html' with item=item lightbox_group='home-letters' %}
+      {% endfor %}
+    </div>
+
+    <div class="home-clients-panel">
+      <p class="home-clients__label">Среди наших заказчиков</p>
+      <ul class="clients-pills home-clients">
+        <li class="client-pill">Национальный Банк РБ</li>
+        <li class="client-pill">ЗАО «Альфа-Банк»</li>
+        <li class="client-pill">ОАО «МЗКТ»</li>
+        <li class="client-pill">ОАО «ИНТЕГРАЛ»</li>
+        <li class="client-pill">УП «Кока-Кола Бевриджиз Белоруссия»</li>
+        <li class="client-pill">ООО «Алютех Инкорпорейтед»</li>
+        <li class="client-pill">ОАО «Криница»</li>
+        <li class="client-pill">УП «МИНСКВОДОКАНАЛ»</li>
+        <li class="client-pill">ОАО «МИНСК КРИСТАЛЛ»</li>
+        <li class="client-pill">ООО «АМКОДОР-МАШ»</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="quote-request" class="section section--navy" aria-labelledby="quote-heading">
+  <div class="container">
+    <div class="split-panel">
+      <div class="quote-info-panel">
+        <span class="eyebrow">Расчёт стоимости</span>
+        <h2 id="quote-heading" class="block-title">{% block_icon 'quote' %}<span>Посчитаем стоимость под ваш объект</span></h2>
+        <p class="home-quote__lead">
+          Оставьте заявку или пришлите штатное расписание — оценим перечень работ и подготовим
+          коммерческое предложение. Постоянным клиентам и крупным объектам — скидки.
+        </p>
+
+        <ul class="contact-callout-list">
+          <li class="contact-callout-item">
+            <a href="{{ company.primary_phone.href }}">{{ company.primary_phone.display }}</a>
+            <span>Мобильный (А1)</span>
+          </li>
+          <li class="contact-callout-item">
+            <a href="{{ company.landline_phone.href }}">{{ company.landline_phone.display }}</a>
+            <span>Городской (Минск)</span>
+          </li>
+          <li class="contact-callout-item">
+            <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+            <span>Штатное расписание и ТЗ</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <h3 class="form-card__title block-title">{% block_icon 'form' %}<span>Заявка на расчёт</span></h3>
+        <p class="form-card__subtitle">Ответим в рабочее время: {{ company.working_hours }}.</p>
+
+        {% if messages %}
+          {% for message in messages %}
+          <div class="alert alert--{% if 'error' in message.tags %}error{% else %}success{% endif %}" role="status">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form class="form-stack" action="{% url 'core:home' %}#quote-request" method="post">
+          {% csrf_token %}
+          {{ quote_form.request_type }}
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="{{ quote_form.website.id_for_label }}">Сайт</label>
+            {{ quote_form.website }}
+          </div>
+          {% include 'partials/lead_form_fields.html' with form=quote_form id_prefix='home' %}
+          <button type="submit" class="btn btn--primary home-quote__submit">Получить коммерческое предложение</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

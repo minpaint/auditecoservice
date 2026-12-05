@@ -1,0 +1,57 @@
+{% load static site_icons %}
+<div class="doc-scans-grid{% if compact %} doc-scans-grid--compact{% endif %}">
+  {% for cert in certs %}
+    {% if compact %}
+    <button
+      type="button"
+      class="doc-scan-card doc-scan-card--compact"
+      data-lightbox-src="{% static cert.image %}"
+      data-lightbox-title="{{ cert.title }}"
+      data-lightbox-caption="{{ cert.subtitle }}"
+      data-lightbox-group="{{ group_name|default:'certs' }}"
+      aria-label="Увеличить: {{ cert.title }}"
+    >
+      <span class="doc-scan-card__thumb">
+        <img
+          src="{% static cert.image %}"
+          alt=""
+          width="{{ cert.width }}"
+          height="{{ cert.height }}"
+          loading="lazy"
+        >
+      </span>
+      <span class="doc-scan-card__meta">
+        <span class="doc-scan-card__badge">Подтверждено</span>
+        <strong class="doc-scan-card__title">{{ cert.title }}</strong>
+        <span class="doc-scan-card__sub">{{ cert.subtitle }}</span>
+        <span class="doc-scan-card__action">Открыть скан →</span>
+      </span>
+    </button>
+    {% else %}
+    <figure class="doc-scan-card">
+      <button
+        type="button"
+        class="doc-scan-card__trigger"
+        data-lightbox-src="{% static cert.image %}"
+        data-lightbox-title="{{ cert.title }}"
+        data-lightbox-caption="{{ cert.subtitle }}"
+        data-lightbox-group="{{ group_name|default:'certs' }}"
+        aria-label="Увеличить: {{ cert.title }}"
+      >
+        <img
+          src="{% static cert.image %}"
+          alt="{{ cert.title }}"
+          width="{{ cert.width }}"
+          height="{{ cert.height }}"
+          loading="lazy"
+        >
+        <span class="doc-scan-card__zoom">Увеличить скан</span>
+      </button>
+      <figcaption class="doc-scan-card__cap">
+        <strong>{{ cert.title }}</strong>
+        <span>{{ cert.subtitle }}</span>
+      </figcaption>
+    </figure>
+    {% endif %}
+  {% endfor %}
+</div>

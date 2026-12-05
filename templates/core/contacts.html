@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}Контакты ООО «АудитЭкоСервис» | г. Минск, ул. Карастояновой, д. 32{% endblock %}
+{% block meta_description %}Контакты ООО «АудитЭкоСервис» в Минске: адрес ул. Карастояновой, д. 32, ком. 28А, телефоны офиса и специалистов, схема проезда, реквизиты и время работы.{% endblock %}
+
+{% block content %}
+{% hero_image 'hero-contacts.webp' as hero_url %}
+<section class="page-hero page-hero--photo" style="--hero-image: url('{{ hero_url }}');">
+  <div class="container">
+    {% include 'partials/breadcrumbs.html' with current_label='Контакты' %}
+    <span class="eyebrow">{% block_icon 'contact' 'block-icon block-icon--inline' %} Свяжитесь с нами</span>
+    <h1>Контакты ООО «АудитЭкоСервис»</h1>
+    <p class="page-hero__lead">
+      {{ company.address_full }} · {{ company.working_hours }}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="detail-layout">
+      <div>
+        <div class="detail-block">
+          <h2 class="block-title">{% block_icon 'contact' %}<span>Телефоны и электронная почта</span></h2>
+          <div class="table-wrap" style="margin-block-end: var(--space-6);">
+            <table class="data-table">
+              <caption class="visually-hidden">Контактные телефоны и почта ООО «АудитЭкоСервис»</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Канал связи</th>
+                  <th scope="col">Контакт</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for p in company.phones %}
+                <tr>
+                  <td>{% block_icon 'contact' 'block-icon block-icon--inline' %} {{ p.label }}</td>
+                  <td><a href="{{ p.href }}"><strong>{{ p.display }}</strong></a></td>
+                </tr>
+                {% endfor %}
+                <tr>
+                  <td>{% block_icon 'mail' 'block-icon block-icon--inline' %} Электронная почта</td>
+                  <td><a href="mailto:{{ company.email }}"><strong>{{ company.email }}</strong></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="block-title">{% block_icon 'company' %}<span>Юридическая информация и офис</span></h2>
+          <ul class="check-list">
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'regions' %}</span>
+              <span><strong>Адрес:</strong> {{ company.address_full }}</span>
+            </li>
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'calendar' %}</span>
+              <span><strong>Режим работы:</strong> {{ company.working_hours }}</span>
+            </li>
+            <li>
+              <span class="check-list__icon" aria-hidden="true">{% block_icon 'description' %}</span>
+              <span><strong>УНП:</strong> {{ company.unp }} · {{ company.registration_note }}</span>
+            </li>
+          </ul>
+
+          <div style="margin-block-start: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3);">
+            <a
+              class="btn btn--secondary"
+              href="https://yandex.by/maps/?text=Минск%2C%20улица%20Карастояновой%2C%2032"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {% block_icon 'regions' 'block-icon block-icon--inline' %}
+              <span>Открыть маршрут на Яндекс.Картах ↗</span>
+            </a>
+            <a class="btn btn--secondary" href="{{ company.bsca_url }}" target="_blank" rel="noopener noreferrer">
+              {% block_icon 'attestation' 'block-icon block-icon--inline' %}
+              <span>Аттестат лаборатории в БГЦА ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <aside id="contact-form">
+        <div class="form-card">
+          <h2 class="form-card__title block-title" style="font-size: var(--text-xl);">{% block_icon 'mail' %}<span>Написать нам</span></h2>
+          <p class="form-card__subtitle">
+            Задайте вопрос или отправьте запрос на расчёт стоимости работ.
+          </p>
+
+          {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert--{% if 'error' in message.tags %}error{% else %}success{% endif %}" role="status">
+              {{ message }}
+            </div>
+            {% endfor %}
+          {% endif %}
+
+          <form class="form-stack" action="{% url 'core:contacts' %}#contact-form" method="post">
+            {% csrf_token %}
+            {{ contact_form.request_type }}
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="{{ contact_form.website.id_for_label }}">Сайт</label>
+              {{ contact_form.website }}
+            </div>
+
+            {% include 'partials/lead_form_fields.html' with form=contact_form id_prefix='cnt' %}
+
+            <button type="submit" class="btn btn--primary" style="inline-size: 100%;">
+              {% block_icon 'mail' 'block-icon block-icon--inline' %}
+              <span>Отправить сообщение</span>
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

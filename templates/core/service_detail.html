@@ -1,0 +1,483 @@
+{% extends 'base.html' %}
+{% load static site_icons %}
+
+{% block title %}{{ service.seo_title|default:service.title }}{% if not service.seo_title %} | ООО «АудитЭкоСервис»{% endif %}{% endblock %}
+{% block meta_description %}{{ service.meta_description|default:service.summary }}{% endblock %}
+
+{% block content %}
+{% service_hero_image service.icon_name as service_hero_url %}
+<section class="page-hero page-hero--photo svc-hero" style="--hero-image: url('{{ service_hero_url }}');">
+  <div class="container">
+    {% if service.parent %}
+      {% url 'core:service_detail' service.parent.slug as parent_link %}
+      {% include 'partials/breadcrumbs.html' with parent_label=service.parent.display_title parent_url=parent_link current_label=service.display_title %}
+    {% else %}
+      {% url 'core:services_list' as services_link %}
+      {% include 'partials/breadcrumbs.html' with parent_label='Услуги' parent_url=services_link current_label=service.display_title %}
+    {% endif %}
+
+    {% if service.eyebrow %}
+    <span class="eyebrow">
+      <span class="ui-icon" aria-hidden="true">{% service_block_icon service.icon_name 'block-icon block-icon--inline' %}</span>
+      <span>{{ service.eyebrow }}</span>
+    </span>
+    {% endif %}
+    <h1 class="svc-hero__title">{{ service.title }}</h1>
+    <p class="page-hero__lead svc-hero__lead">{{ service.summary }}</p>
+
+    <div class="svc-hero__actions">
+      <a class="btn btn--primary" href="#service-request">Рассчитать стоимость</a>
+      {% if pricing_anchor %}
+      <a class="btn btn--secondary" href="#{{ pricing_anchor }}">Смотреть цены</a>
+      {% endif %}
+      <a class="svc-hero__phone" href="{{ company.primary_phone.href }}">
+        <span class="svc-hero__phone-label">или позвоните</span>
+        <span class="svc-hero__phone-number">{{ company.primary_phone.display }}</span>
+      </a>
+    </div>
+
+    {% if service.key_facts %}
+    <dl class="svc-facts">
+      {% for fact in service.key_facts %}
+      <div class="svc-facts__item">
+        <dt>{% fact_block_icon fact.label fact.value 'block-icon block-icon--inline' %}<span>{{ fact.label }}</span></dt>
+        <dd>{{ fact.value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container svc-layout">
+  <aside class="svc-aside" aria-label="Навигация по странице">
+    <div class="svc-aside__sticky">
+      <div class="svc-aside__cta">
+        <p class="svc-aside__cta-title">Расчёт под ваш объект</p>
+        <p class="svc-aside__cta-text">Оставьте заявку — подготовим коммерческое предложение и перезвоним.</p>
+        <a class="btn btn--primary" href="#service-request">Оставить заявку</a>
+        <a class="svc-aside__phone" href="{{ company.primary_phone.href }}">{{ company.primary_phone.display }}</a>
+      </div>
+
+      {% if toc|length > 3 %}
+      <details class="svc-toc" open data-svc-toc>
+        <summary class="svc-toc__title">На этой странице</summary>
+        <ol class="svc-toc__list">
+          {% for anchor, label in toc %}
+          <li><a class="svc-toc__link" href="#{{ anchor }}">{{ label }}</a></li>
+          {% endfor %}
+        </ol>
+      </details>
+      {% endif %}
+    </div>
+  </aside>
+
+  <div class="svc-main">
+    {% if subservices %}
+    <section class="svc-section" id="subservices">
+      <h2 class="svc-section__title block-title">{% block_icon 'services' %}<span>Услуги направления</span></h2>
+      <ul class="svc-subgrid">
+        {% for sub in subservices %}
+        <li>
+          <a class="svc-subcard" href="{{ sub.get_absolute_url }}">
+            <span class="svc-subcard__icon" aria-hidden="true">{% service_block_icon sub.icon_name %}</span>
+            <span class="svc-subcard__text">
+              <span class="svc-subcard__title">{{ sub.display_title }}</span>
+              <span class="svc-subcard__desc">{{ sub.summary }}</span>
+            </span>
+            <span class="svc-subcard__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% include 'partials/svc_block_cta.html' with text='Не уверены, какая услуга подойдёт под ваш объект? Подскажем за 5 минут.' label='Подобрать услугу' icon='services' %}
+    </section>
+    {% endif %}
+
+    {% if service_certs %}
+    <section class="svc-section svc-section--certs" id="certificates">
+      <div class="svc-section__head">
+        <span class="svc-section__badge">Официальная аккредитация</span>
+        <h2 class="svc-section__title block-title">{% block_icon 'attestation' %}<span>Аттестат аккредитации и подтверждения</span></h2>
+        <p class="svc-section__lead">Протоколы и карты аттестации принимаются органами государственной экспертизы условий труда без замечаний.</p>
+      </div>
+      {% include 'partials/certificates_block.html' with certs=service_certs group_name='service-certs' compact=True %}
+      {% include 'partials/svc_block_cta.html' with text='Нужны заверенные копии аттестата и области аккредитации для тендера или проверки?' label='Запросить копии' icon='attestation' %}
+    </section>
+    {% endif %}
+
+    {% if main_blocks %}
+      {% for block in main_blocks %}
+      <section class="svc-section{% if block.variant %} svc-section--panel svc-section--{{ block.variant }}{% endif %}" id="{{ block.anchor }}">
+        {% if block.badge %}<span class="svc-section__badge">{{ block.badge }}</span>{% endif %}
+        <h2 class="svc-section__title block-title">{% block_icon block.kind %}<span>{{ block.title }}</span></h2>
+        {% if block.legal_note %}
+        <div class="svc-legal-note">
+          {% block_icon 'regulatory' 'block-icon' %}
+          <p>{{ block.legal_note }}</p>
+        </div>
+        {% endif %}
+        {% if block.paragraphs %}
+        <div class="svc-prose">
+          {% for p in block.paragraphs %}<p>{{ p }}</p>{% endfor %}
+        </div>
+        {% endif %}
+        {% if block.bullets %}
+        <ul class="svc-checks">
+          {% for item in block.bullets %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if block.cards %}
+          {% if block.collapsible %}
+          <div class="block-cards-accordion svc-gap-top">
+            {% for card in block.cards %}
+            <details class="accordion-card">
+              <summary class="accordion-card__summary">
+                <span class="accordion-card__left">
+                  {% if card.icon %}<span class="block-card__icon" aria-hidden="true">{{ card.icon }}</span>{% endif %}
+                  <h3 class="accordion-card__title">{{ card.title }}</h3>
+                </span>
+                <span class="accordion-card__right">
+                  {% if card.badge %}<span class="accordion-card__badge">{{ card.badge }}</span>{% endif %}
+                  <svg class="accordion-card__chevron" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="accordion-card__body">
+                {% for p in card.paragraphs %}<p class="block-card__text">{{ p }}</p>{% endfor %}
+                {% if card.bullets %}
+                <ul class="block-card__list">
+                  {% for item in card.bullets %}<li>{{ item }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+                {% if card.subgroups %}
+                <div class="accordion-subgroups">
+                  {% for sub in card.subgroups %}
+                  <details class="accordion-subcard">
+                    <summary class="accordion-subcard__summary">
+                      <h4 class="accordion-subcard__title">{{ sub.title }}</h4>
+                      <span class="accordion-card__right">
+                        {% if sub.badge %}<span class="accordion-card__badge accordion-card__badge--sub">{{ sub.badge }}</span>{% endif %}
+                        <svg class="accordion-card__chevron" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                        </svg>
+                      </span>
+                    </summary>
+                    <div class="accordion-subcard__body">
+                      <ul class="block-card__list">
+                        {% for item in sub.bullets %}<li>{{ item }}</li>{% endfor %}
+                      </ul>
+                    </div>
+                  </details>
+                  {% endfor %}
+                </div>
+                {% endif %}
+                {% if card.note %}<p class="block-card__note">{{ card.note }}</p>{% endif %}
+              </div>
+            </details>
+            {% endfor %}
+          </div>
+          {% elif block.variant %}
+          <div class="svc-service-cards svc-gap-top">
+            {% for card in block.cards %}
+            <article class="svc-service-card">
+              <span class="svc-service-card__icon" aria-hidden="true">
+                {% if card.svg_icon %}{% block_icon card.svg_icon %}{% elif card.icon %}{{ card.icon }}{% else %}{% block_icon 'scope' %}{% endif %}
+              </span>
+              <div class="svc-service-card__body">
+                <h3 class="svc-service-card__title">{{ card.title }}</h3>
+                {% for p in card.paragraphs %}<p class="svc-service-card__text">{{ p }}</p>{% endfor %}
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="block-cards-grid svc-gap-top">
+            {% for card in block.cards %}
+            <article class="block-card">
+              <div class="block-card__head">
+                {% if card.svg_icon %}<span class="block-card__icon" aria-hidden="true">{% block_icon card.svg_icon %}</span>{% elif card.icon %}<span class="block-card__icon" aria-hidden="true">{{ card.icon }}</span>{% endif %}
+                <h3 class="block-card__title">{{ card.title }}</h3>
+              </div>
+              {% for p in card.paragraphs %}<p class="block-card__text">{{ p }}</p>{% endfor %}
+              {% if card.bullets %}
+              <ul class="block-card__list">
+                {% for item in card.bullets %}<li>{{ item }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% endif %}
+        {% if block.table %}{% include 'partials/svc_table.html' with table=block.table %}{% endif %}
+        {% include 'partials/svc_block_cta.html' with text=block.cta_text|default:'Подготовим индивидуальный расчёт и календарный план под ваш объект.' label=block.cta_label|default:'Получить консультацию' variant=block.cta_variant|default:'secondary' icon=block.cta_icon|default:block.kind %}
+      </section>
+      {% endfor %}
+    {% elif service.body_html and not service.content_blocks %}
+    <section class="svc-section prose-article" id="about">
+      {{ service.body_html|safe }}
+      {% include 'partials/svc_block_cta.html' with text='Подготовим коммерческое предложение с учётом специфики вашего объекта.' label='Рассчитать стоимость' variant='primary' icon='pricing' %}
+    </section>
+    {% elif not service.content_blocks %}
+    <section class="svc-section" id="about">
+      <h2 class="svc-section__title block-title">{% block_icon 'description' %}<span>Описание услуги</span></h2>
+      <div class="svc-prose"><p>{{ service.description }}</p></div>
+      {% include 'partials/svc_block_cta.html' with text='Подготовим коммерческое предложение с учётом специфики вашего объекта.' label='Рассчитать стоимость' variant='primary' icon='pricing' %}
+    </section>
+    {% endif %}
+
+    {% if service.process_steps %}
+    <section class="svc-section" id="steps">
+      <h2 class="svc-section__title block-title">{% block_icon 'steps' %}<span>Этапы работ</span></h2>
+      <div class="steps-grid">
+        {% for step in service.process_steps %}
+        <div class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">{{ step.number }}</span>
+            <span class="step-card__icon" aria-hidden="true">{% step_block_icon step.number %}</span>
+          </div>
+          <h3 class="step-card__title">{{ step.title }}</h3>
+          {% if step.description %}<p class="step-card__desc">{{ step.description }}</p>{% endif %}
+          {% if step.bullets %}
+          <ul class="step-card__list">
+            {% for sub in step.bullets %}<li>{{ sub }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% include 'partials/svc_block_cta.html' with text='Готовы запустить работы? Зафиксируем график выезда лаборатории и сроки сдачи.' label='Согласовать график' icon='calendar' %}
+    </section>
+    {% endif %}
+
+    {% if service.result_items %}
+    <section class="svc-section svc-section--panel svc-section--result" id="results">
+      <h2 class="svc-section__title block-title">{% block_icon 'results' %}<span>Что вы получите</span></h2>
+      <ul class="svc-checks">
+        {% for item in service.result_items %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+      {% include 'partials/svc_block_cta.html' with text='Нужен образец итогового пакета документов или расчёт под ваше предприятие?' label='Запросить консультацию' variant='primary' icon='results' %}
+    </section>
+    {% endif %}
+
+    {% if service.trust_items %}
+    <section class="svc-section svc-section--panel svc-section--trust" id="trust">
+      <div class="svc-section__head">
+        <span class="svc-section__badge">Преимущества работы с нами</span>
+        <h2 class="svc-section__title block-title">{% block_icon 'trust' %}<span>Почему нам доверяют</span></h2>
+      </div>
+      <div class="svc-trust-grid">
+        {% for item in service.trust_items %}
+        <article class="svc-trust-card">
+          <div class="svc-trust-card__head">
+            <span class="svc-trust-card__icon" aria-hidden="true">{% trust_block_icon item.title item.description %}</span>
+            <h3 class="svc-trust-card__title">{{ item.title }}</h3>
+          </div>
+          {% if item.description %}<p class="svc-trust-card__desc">{{ item.description }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% include 'partials/svc_block_cta.html' with text='Подготовим коммерческое предложение с учётом ваших условий и действующих скидок.' label='Получить КП' variant='primary' icon='trust' %}
+    </section>
+    {% endif %}
+
+    {% for block in pricing_blocks %}
+    <section class="svc-section svc-section--panel svc-section--pricing" id="{{ block.anchor }}">
+      <span class="svc-section__badge">Прозрачный расчёт</span>
+      <h2 class="svc-section__title block-title">{% block_icon block.kind %}<span>{{ block.title }}</span></h2>
+      {% if block.paragraphs %}
+      <div class="svc-prose">
+        {% for p in block.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+      {% endif %}
+      {% if block.bullets %}
+      <ul class="svc-checks">
+        {% for item in block.bullets %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if block.table %}{% include 'partials/svc_table.html' with table=block.table emphasize_last=True %}{% endif %}
+      {% include 'partials/svc_block_cta.html' with text='Отправьте количество рабочих мест или штатное расписание — рассчитаем точную стоимость.' label='Получить точный расчёт' variant='primary' icon='pricing' href='#service-request' %}
+    </section>
+    {% endfor %}
+
+    {% for block in client_blocks %}
+    <section class="svc-section svc-section--panel svc-section--clients" id="{{ block.anchor }}">
+      <div class="svc-section__head">
+        <span class="svc-section__badge">Опыт и портфолио · {{ block.bullets|length }} предприятий</span>
+        <h2 class="svc-section__title block-title">{% block_icon block.kind %}<span>{{ block.title }}</span></h2>
+        <p class="svc-section__lead">Аттестация рабочих мест выполнена для промышленных заводов, предприятий АПК, лесхозов, ЖКХ, энергетики и социальной сферы.</p>
+      </div>
+      {% if block.paragraphs %}
+      <div class="svc-prose">
+        {% for p in block.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+      {% endif %}
+      {% if block.bullets_head %}
+      <ul class="svc-clients-grid">
+        {% for client in block.bullets_head %}
+        <li class="svc-client-card">
+          <span class="svc-client-card__icon" aria-hidden="true">{% block_icon 'company' %}</span>
+          <span class="svc-client-card__name">{{ client }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if block.bullets_rest %}
+      <details class="svc-more svc-more--clients">
+        <summary>Показать всех заказчиков ({{ block.bullets|length }})</summary>
+        <ul class="svc-clients-grid">
+          {% for client in block.bullets_rest %}
+          <li class="svc-client-card">
+            <span class="svc-client-card__icon" aria-hidden="true">{% block_icon 'company' %}</span>
+            <span class="svc-client-card__name">{{ client }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+      {% include 'partials/svc_block_cta.html' with text='Работаем с предприятиями любого масштаба — от 1 рабочего места до крупных холдингов.' label='Запросить расчёт для нас' icon='company' %}
+    </section>
+    {% endfor %}
+
+    {% if service_video %}
+    <section class="svc-section" id="video">
+      <h2 class="svc-section__title block-title">{% block_icon 'process' %}<span>Видео об услуге</span></h2>
+      {% include 'partials/video_block.html' with video=service_video %}
+      {% include 'partials/svc_block_cta.html' with text='Есть вопросы по процессу замеров или проверкам Минтруда? Перезвоним и подскажем.' label='Задать вопрос эксперту' icon='contact' %}
+    </section>
+    {% endif %}
+
+    {% if service_trends %}
+    <section class="svc-section" id="trends">
+      <h2 class="svc-section__title block-title">{% block_icon 'shield' %}<span>Мы постоянно следим за трендами</span></h2>
+      <p class="svc-section__lead">Регулярно участвуем в республиканских конференциях по экспертизе условий труда и охране труда Министерства труда и социальной защиты Республики Беларусь.</p>
+      {% include 'partials/trends_block.html' with trends=service_trends group_name='service-trends' %}
+      {% include 'partials/svc_block_cta.html' with text='Оценим рабочие места строго с учётом актуальных требований и разъяснений Минтруда РБ.' label='Уточнить требования' icon='attestation' %}
+    </section>
+    {% endif %}
+
+    {% if resolved_regions or regional_services %}
+    <section class="svc-section" id="regions">
+      <h2 class="svc-section__title block-title">{% block_icon 'regions' %}<span>Работаем по всей Беларуси</span></h2>
+      <ul class="svc-regions">
+        {% if resolved_regions %}
+          {% for reg in resolved_regions %}
+          <li><a class="svc-regions__chip" href="{{ reg.url }}" {% if reg.is_current %}aria-current="page"{% endif %}>{{ reg.title }}</a></li>
+          {% endfor %}
+        {% else %}
+          {% for reg in regional_services %}
+          <li><a class="svc-regions__chip" href="{{ reg.get_absolute_url }}">{{ reg.display_title }}</a></li>
+          {% endfor %}
+        {% endif %}
+      </ul>
+      {% include 'partials/svc_block_cta.html' with text='Уточните ближайшую дату выезда мобильной лаборатории в ваш город или район.' label='Уточнить дату выезда' icon='regions' %}
+    </section>
+    {% endif %}
+
+    {% if service.scope_items and not main_blocks %}
+    <section class="svc-section" id="scope">
+      <h2 class="svc-section__title block-title">{% block_icon 'scope' %}<span>Состав работ</span></h2>
+      <ul class="svc-checks">
+        {% for item in service.scope_items %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+      {% include 'partials/svc_block_cta.html' with text='Рассчитаем стоимость выполнения полного перечня работ под ваш объект.' label='Рассчитать стоимость' variant='primary' icon='scope' %}
+    </section>
+    {% endif %}
+
+    {% if service.regulatory_acts %}
+    <section class="svc-section" id="regulatory">
+      <h2 class="svc-section__title block-title">{% block_icon 'regulatory' %}<span>Нормативная база</span></h2>
+      <ul class="svc-docs">
+        {% for act in service.regulatory_acts %}<li>{{ act }}</li>{% endfor %}
+      </ul>
+      {% include 'partials/svc_block_cta.html' with text='Поможем проверить, какие рабочие места подлежат обязательной аттестации по вашему штату.' label='Проверить перечень мест' icon='regulatory' %}
+    </section>
+    {% endif %}
+
+    {% if service.faqs.all %}
+    <section class="svc-section" id="faq">
+      <h2 class="svc-section__title block-title">{% block_icon 'faq' %}<span>Вопросы и ответы</span></h2>
+      <div class="faq-list">
+        {% for faq in service.faqs.all %}
+        <details class="faq-item">
+          <summary><h3 class="faq-item__title">{{ faq.question }}</h3></summary>
+          <div class="svc-faq-answer">
+            {% for blk in faq.parsed_blocks %}
+              {% if blk.type == 'ul' %}
+              <ul class="svc-faq-list">
+                {% for item in blk.items %}<li>{{ item }}</li>{% endfor %}
+              </ul>
+              {% else %}
+              <p>{{ blk.text }}</p>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+      {% include 'partials/svc_block_cta.html' with text='Не нашли ответ на свой вопрос? Инженер по охране труда проконсультирует бесплатно.' label='Задать свой вопрос' icon='faq' href='#service-request' %}
+    </section>
+    {% endif %}
+
+    <section class="svc-section svc-request" id="service-request">
+      <div class="form-card">
+        <h2 class="form-card__title svc-request__title block-title">{% block_icon 'form' %}<span>Заказать расчёт: {{ service.display_title }}</span></h2>
+        <p class="form-card__subtitle">Подготовим коммерческое предложение с учётом специфики объекта. Работаем Пн–Пт, 08:00–17:00.</p>
+
+        {% if messages %}
+          {% for message in messages %}
+          <div class="alert alert--{% if 'error' in message.tags %}error{% else %}success{% endif %}" role="status">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form class="form-stack" action="{{ service.get_absolute_url }}#service-request" method="post">
+          {% csrf_token %}
+          {{ lead_form.request_type }}
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="{{ lead_form.website.id_for_label }}">Сайт</label>
+            {{ lead_form.website }}
+          </div>
+          {% include 'partials/lead_form_fields.html' with form=lead_form id_prefix='svc' %}
+          <button type="submit" class="btn btn--primary svc-request__submit">Отправить заявку</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+
+{% if related_cards or service.parent and sibling_services %}
+<section class="section section--white svc-related">
+  <div class="container">
+    {% if related_cards %}
+    <h2 class="svc-section__title block-title">{% block_icon 'related' %}<span>Часто заказывают вместе</span></h2>
+    <div class="mini-grid-3">
+      {% for card in related_cards %}
+      <article class="related-service-card">
+        <div class="related-service-card__top">
+          <span class="related-service-card__icon" aria-hidden="true">{% service_block_icon card.icon_name %}</span>
+          {% if card.price_label %}<span class="price-pill">{{ card.price_label }}</span>{% endif %}
+        </div>
+        <h3 class="related-service-card__title"><a href="{{ card.url }}">{{ card.title }}</a></h3>
+        <p class="related-service-card__desc">{{ card.summary }}</p>
+        <a class="link-arrow" href="{{ card.url }}">Подробнее <span aria-hidden="true">→</span></a>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if service.parent and sibling_services %}
+    <div class="svc-siblings">
+      <h2 class="svc-siblings__title block-title">{% block_icon 'services' %}<span>Другие услуги раздела «{{ service.parent.display_title }}»</span></h2>
+      <ul class="svc-regions">
+        {% for sib in sibling_services %}
+        <li><a class="svc-regions__chip" href="{{ sib.get_absolute_url }}">{{ sib.display_title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
